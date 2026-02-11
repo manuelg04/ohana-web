@@ -96,7 +96,7 @@ const faqs = [
 <html lang="es">
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="generator" content={Astro.generator} />
     <title>Ohana | Detalles personalizados con alma</title>
     <meta
@@ -133,7 +133,7 @@ const faqs = [
           <a href="#contacto">Contacto</a>
         </nav>
         <a
-          class="btn btn-secondary"
+          class="btn btn-secondary header-cta"
           href="https://www.instagram.com/ohanabga/"
           target="_blank"
           rel="noreferrer"
@@ -142,6 +142,7 @@ const faqs = [
         </a>
       </div>
     </header>
+    <div class="nav-overlay" aria-hidden="true"></div>
 
     <main>
       <section class="hero">
@@ -177,7 +178,7 @@ const faqs = [
             Estas son algunas de las categorías favoritas de Ohana. Cada pieza se adapta a
             tu historia, tus colores y tus momentos más importantes.
           </p>
-          <div class="grid grid-3" style="margin-top: 28px;">
+          <div class="grid grid-3 section-grid">
             {categories.map((item) => (
               <article class="card" key={item.title}>
                 <img src={item.image} alt={`Ejemplo de ${item.title}`} />
@@ -193,7 +194,7 @@ const faqs = [
         <div class="container">
           <div class="section-kicker">Proceso</div>
           <h2 class="section-title">Así hacemos magia contigo</h2>
-          <div class="grid grid-3 process-grid" style="margin-top: 28px;">
+          <div class="grid grid-3 process-grid section-grid">
             {steps.map((step, index) => (
               <div class="card process-step" key={step.title}>
                 <div class="step-icon">{index + 1}</div>
@@ -209,11 +210,11 @@ const faqs = [
         <div class="container">
           <div class="section-kicker">Testimonios</div>
           <h2 class="section-title">Lo que dicen de Ohana</h2>
-          <div class="grid grid-3" style="margin-top: 28px;">
+          <div class="grid grid-3 section-grid">
             {testimonials.map((item) => (
               <div class="card testimonial" key={item.name}>
                 <p>"{item.text}"</p>
-                <strong style="display: block; margin-top: 16px; color: var(--wood);">
+                <strong class="testimonial-author">
                   {item.name}
                 </strong>
               </div>
@@ -226,11 +227,11 @@ const faqs = [
         <div class="container">
           <div class="section-kicker">Preguntas frecuentes</div>
           <h2 class="section-title">Todo lo que necesitas saber</h2>
-          <div class="grid grid-2" style="margin-top: 28px;">
+          <div class="grid grid-2 section-grid">
             {faqs.map((item) => (
               <details key={item.q}>
                 <summary>{item.q}</summary>
-                <p style="margin-top: 12px;">{item.a}</p>
+                <p class="faq-answer">{item.a}</p>
               </details>
             ))}
           </div>
@@ -246,7 +247,7 @@ const faqs = [
               Escríbenos y cuéntanos a quién quieres sorprender. Te ayudamos a definir
               el diseño perfecto para ese momento especial.
             </p>
-            <div class="hero-actions" style="margin-top: 22px;">
+            <div class="hero-actions contact-actions">
               <a class="btn btn-primary" href="https://wa.me/XXXXXXXXXXX">Cotiza por WhatsApp</a>
               <a
                 class="btn btn-secondary"
@@ -261,7 +262,7 @@ const faqs = [
               <span class="chip">Bucaramanga</span>
               <span class="chip">Envíos nacionales</span>
             </div>
-            <p style="margin-top: 16px; font-size: 0.85rem; color: rgba(43, 30, 23, 0.6);">
+            <p class="contact-placeholder">
               Placeholder activo: reemplaza el número de WhatsApp y el logo cuando estén listos.
             </p>
           </div>
@@ -278,18 +279,31 @@ const faqs = [
     <script>
       const toggle = document.querySelector('.nav-toggle');
       const nav = document.querySelector('.nav');
+      const overlay = document.querySelector('.nav-overlay');
+
+      function openNav() {
+        nav?.classList.add('active');
+        overlay?.classList.add('active');
+        document.body.classList.add('nav-open');
+        toggle?.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeNav() {
+        nav?.classList.remove('active');
+        overlay?.classList.remove('active');
+        document.body.classList.remove('nav-open');
+        toggle?.setAttribute('aria-expanded', 'false');
+      }
 
       toggle?.addEventListener('click', () => {
-        nav?.classList.toggle('active');
-        const expanded = toggle.getAttribute('aria-expanded') === 'true';
-        toggle.setAttribute('aria-expanded', expanded ? 'false' : 'true');
+        const isOpen = nav?.classList.contains('active');
+        isOpen ? closeNav() : openNav();
       });
 
+      overlay?.addEventListener('click', closeNav);
+
       nav?.querySelectorAll('a').forEach(link => {
-        link.addEventListener('click', () => {
-          nav.classList.remove('active');
-          toggle?.setAttribute('aria-expanded', 'false');
-        });
+        link.addEventListener('click', closeNav);
       });
     </script>
   </body>
